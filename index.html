@@ -230,7 +230,8 @@ body{font:300 16px/1.5 var(--head);overflow-x:clip;min-height:100vh;display:flex
 .ic{display:grid;place-items:center;width:20px;height:20px;margin:-2px;padding:0;border:0;background:none;cursor:pointer;border-radius:4px;flex:none}
 .ic:hover{background:rgba(243,243,243,.08)}
 .stat{position:absolute;top:24px;right:24px;z-index:6;display:grid;justify-items:end;align-items:start;min-width:32px;height:32px}
-.tline{padding-right:48px}
+.tline{padding-right:50px;transition:padding-right .25s ease}
+.card.working .tline{padding-right:calc(var(--sw,74px) + 18px)}
 .stat .go{opacity:0;visibility:hidden;transform:scale(.88);border:0;border-radius:8px;position:relative;isolation:isolate;background:rgba(243,243,243,.05);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 27.1px 1px rgba(255,255,255,.25);transition:opacity .3s cubic-bezier(.4,0,.2,1),transform .3s cubic-bezier(.4,0,.2,1),visibility 0s linear .3s,box-shadow .3s}
 .stat .go::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;background:linear-gradient(150deg,rgba(184,155,235,.2),rgba(155,235,207,.2))}
 .stat .go svg{margin-left:2px}
@@ -400,7 +401,7 @@ html.arriving body{animation:arrive .45s cubic-bezier(.22,1,.36,1)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.orb,.ecl,.panel.enter,.card.working::after,.logo-link .o,.coffee .wave,.coffee .bub,.coffee .pour{animation:none!important}.ecl{animation:none!important}}
 /* celular: o título vai até o padding; play/porcentagem ficam no canto da miniatura */
 @media(max-width:600px){
-  .tline{padding-right:0}
+  .card .tline,.card.working .tline{padding-right:0}
   .stat{top:24px;right:24px}
   .pct{padding:6px 10px;border-radius:999px;background:rgba(20,20,20,.62);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
   .stat .go{background:rgba(20,20,20,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
@@ -1306,7 +1307,10 @@ function makeQueue(p, kind) {
   const eff = o => (kind === 'video' && (o.out || 'gif') === 'gif' ? { ...o, ...GIF_FIXED } : o);
 
   /* ----- item state ----- */
-  function setPct(it, n) { it.pv.textContent = Math.round(n) + '%'; }
+  function setPct(it, n) {
+    const t = Math.round(n) + '%'; if (it.pv.textContent === t) return; it.pv.textContent = t;
+    it.el.style.setProperty('--sw', it.pv.parentNode.offsetWidth + 'px'); /* título fica 16px antes da porcentagem */
+  }
   function invalidate(it) {
     it.gen = (it.gen || 0) + 1;
     if (it.status === 'done' || it.status === 'err') { it.status = 'wait'; it.out = null; }

@@ -5,7 +5,7 @@
    - fontes do google: usa a cópia guardada primeiro (elas não mudam).
    os arquivos que você converte nunca passam por aqui: eles não são baixados nem enviados. */
 
-const CACHE = 'comvert-v9';
+const CACHE = 'comvert-v10';
 const CORE = [
   './',
   'index.html',
